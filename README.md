@@ -4,7 +4,7 @@ A personal Neovim configuration built on top of the [LazyVim](https://github.com
 
 ## Requirements
 
-- Neovim >= 0.10
+- Neovim >= 0.11.2
 - [git](https://git-scm.com/)
 - A [Nerd Font](https://www.nerdfonts.com/) for icons
 - [ripgrep](https://github.com/BurntSushi/ripgrep) and [fd](https://github.com/sharkdp/fd) for Telescope
@@ -49,7 +49,7 @@ lua/
 - `util.mini-hipatterns`
 - `ui.treesitter-context` — sticky scroll: pins the current block/function's opening line(s) at the top of the window while scrolling (`<leader>ut` to toggle)
 
-**Extra Mason tools** (`lua/plugins/lsp.lua`, not tied to a LazyVim extra): `powershell_es` for PowerShell (`.ps1`; runs on Windows PowerShell, since Neovim can't detect the Microsoft Store version of `pwsh`), plus Lua/shell tooling (`stylua`, `selene`, `luacheck`, `shellcheck`, `shfmt`) and a few web LSPs (`tailwindcss-language-server`, `typescript-language-server`, `css-lsp`).
+**Extra Mason tools** (`lua/plugins/lsp.lua`, not tied to a LazyVim extra): `powershell_es` for PowerShell (`.ps1`; runs on Windows PowerShell, since Neovim can't detect the Microsoft Store version of `pwsh`), plus Lua/shell tooling (`stylua`, `shellcheck`, `shfmt`) and a few web LSPs (`tailwindcss-language-server`, `css-lsp`).
 
 **Discipline:** `lua/baracuda/discipline.lua` throttles `h`/`j`/`k`/`l` — spam one of them 10+ times in under 2 seconds and it nudges you ("Hold it Cowboy! 🤠") instead of moving the cursor, to encourage using proper motions/search instead.
 
@@ -63,9 +63,7 @@ lua/
 | --------- | ------ | -------------------------------------------------------------- |
 | `+`       | Normal | Increment the number under the cursor                         |
 | `-`       | Normal | Decrement the number under the cursor                         |
-| `dw`      | Normal | Delete a word backwards without overwriting a register        |
 | `<C-a>`   | Normal | Select the entire buffer                                      |
-| `<C-m>`   | Normal | Jump forward in the jumplist (replaces the default Enter behavior) |
 | `<C-j>`   | Normal | Jump to the next diagnostic                                    |
 | `<C-BS>`  | Insert | Delete the previous word, like Windows (also bound to `<C-h>`, since that's what this terminal actually sends) |
 | `<C-z>`   | Normal, Visual, Insert | Undo (replaces the default "suspend"); redo is still `<C-r>` in Normal mode |

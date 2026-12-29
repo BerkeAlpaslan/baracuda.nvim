@@ -13,6 +13,7 @@ return {
         "http",
         "java",
         "php",
+        "powershell",
         "rust",
         "scss",
         "sql",

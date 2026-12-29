@@ -23,14 +23,10 @@ return {
   -- bufferline
   {
     "akinsho/bufferline.nvim",
-    keys = {
-      { "<Tab>", "<Cmd>BufferLineCycleNext<CR>", desc = "New Tab" },
-      { "<S-Tab>", "<Cmd>BufferLineCyclePrev<CR>", desc = "Prev Tab" },
-    },
     opts = {
       options = {
         mode = "tabs",
-        show_buffer_clode_icons = false,
+        show_buffer_close_icons = false,
         show_close_icon = false,
       },
     },
