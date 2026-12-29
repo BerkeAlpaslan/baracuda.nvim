@@ -52,3 +52,7 @@ end, opts)
 -- is what Ctrl+Backspace actually sends here (confirmed empirically).
 keymap.set("i", "<C-BS>", "<C-w>", opts)
 keymap.set("i", "<C-h>", "<C-w>", opts)
+
+-- Ctrl+z undoes, like everywhere else (replaces the default "suspend")
+keymap.set({ "n", "x" }, "<C-z>", "<Cmd>undo<CR>", { silent = true, desc = "Undo" })
+keymap.set("i", "<C-z>", "<Cmd>undo<CR>", { silent = true, desc = "Undo" })

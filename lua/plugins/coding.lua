@@ -7,6 +7,24 @@ return {
   {
     "saghen/blink.cmp",
     opts = {
+      sources = {
+        -- In prose, the "buffer" source suggests every word already typed in
+        -- the file, so leave it out there; code files keep the defaults
+        per_filetype = {
+          text = { "path" },
+          markdown = { "lsp", "path", "snippets" },
+          gitcommit = { "path" },
+        },
+        -- lsp and path fall back to "buffer" when they find nothing, which
+        -- would bring those words back in prose
+        providers = {
+          buffer = {
+            enabled = function()
+              return not vim.tbl_contains({ "text", "markdown", "gitcommit" }, vim.bo.filetype)
+            end,
+          },
+        },
+      },
       keymap = {
         -- Tab accepts the highlighted suggestion (falls back to snippet
         -- jump, then to a normal <Tab> if there's nothing to accept/jump to)

@@ -24,7 +24,7 @@ lua/
 │   └── options.lua     -- custom options (on top of LazyVim's defaults)
 └── plugins/
     ├── colorscheme.lua -- solarized-osaka.nvim (transparent background)
-    ├── coding.lua       -- inc-rename.nvim, blink.cmp completion keymaps
+    ├── coding.lua       -- inc-rename.nvim, blink.cmp completion keymaps and sources
     ├── editor.lua        -- telescope.nvim + telescope-file-browser.nvim, flash.nvim disabled
     ├── lsp.lua            -- extra Mason-installed tools
     ├── treesitter.lua     -- extra Treesitter parsers + MDX filetype support
@@ -49,7 +49,7 @@ lua/
 - `util.mini-hipatterns`
 - `ui.treesitter-context` — sticky scroll: pins the current block/function's opening line(s) at the top of the window while scrolling (`<leader>ut` to toggle)
 
-**Extra Mason tools** (`lua/plugins/lsp.lua`, not tied to a LazyVim extra): `powershell_es` for PowerShell (`.ps1`), plus Lua/shell tooling (`stylua`, `selene`, `luacheck`, `shellcheck`, `shfmt`) and a few web LSPs (`tailwindcss-language-server`, `typescript-language-server`, `css-lsp`).
+**Extra Mason tools** (`lua/plugins/lsp.lua`, not tied to a LazyVim extra): `powershell_es` for PowerShell (`.ps1`; runs on Windows PowerShell, since Neovim can't detect the Microsoft Store version of `pwsh`), plus Lua/shell tooling (`stylua`, `selene`, `luacheck`, `shellcheck`, `shfmt`) and a few web LSPs (`tailwindcss-language-server`, `typescript-language-server`, `css-lsp`).
 
 **Discipline:** `lua/baracuda/discipline.lua` throttles `h`/`j`/`k`/`l` — spam one of them 10+ times in under 2 seconds and it nudges you ("Hold it Cowboy! 🤠") instead of moving the cursor, to encourage using proper motions/search instead.
 
@@ -68,6 +68,7 @@ lua/
 | `<C-m>`   | Normal | Jump forward in the jumplist (replaces the default Enter behavior) |
 | `<C-j>`   | Normal | Jump to the next diagnostic                                    |
 | `<C-BS>`  | Insert | Delete the previous word, like Windows (also bound to `<C-h>`, since that's what this terminal actually sends) |
+| `<C-z>`   | Normal, Visual, Insert | Undo (replaces the default "suspend"); redo is still `<C-r>` in Normal mode |
 
 ### Tabs
 
@@ -116,6 +117,8 @@ lua/
 | `<Esc>`  | Insert | Close the completion menu (undoing any preview) instead of leaving it open |
 | `<Up>` / `<Down>` | Insert | Move through the suggestion list                               |
 | `<C-l>`  | Insert | Manually open the completion menu (`<C-space>` doesn't work here — Windows Terminal doesn't forward Ctrl+Space to console apps) |
+
+Suggestions come from the LSP, file paths, snippets and words in the visible buffers. The last source is turned off in plain text, Markdown and Git commit messages, where it would suggest every word already typed.
 
 ## Installation
 
