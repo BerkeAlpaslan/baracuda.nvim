@@ -64,6 +64,7 @@ lua/
 | `+`       | Normal | Increment the number under the cursor                         |
 | `-`       | Normal | Decrement the number under the cursor                         |
 | `<C-a>`   | Normal | Select the entire buffer                                      |
+| `<M-o>`   | Normal | Jump forward in the jumplist, the counterpart of `<C-o>` (`<C-i>` is the same key as `<Tab>` in most terminals) |
 | `<C-j>`   | Normal | Jump to the next diagnostic                                    |
 | `<C-BS>`  | Insert | Delete the previous word, like Windows (also bound to `<C-h>`, since that's what this terminal actually sends) |
 | `<C-z>`   | Normal, Visual, Insert | Undo (replaces the default "suspend"); redo is still `<C-r>` in Normal mode |

@@ -15,6 +15,10 @@ keymap.set("n", "-", "<C-x>")
 -- Select all
 keymap.set("n", "<C-a>", "gg<S-v>G")
 
+-- Jumplist: Ctrl+o goes back, Alt+o goes forward. The default <C-i> is the
+-- same key as <Tab> in most terminals, and <Tab> switches tabs here
+keymap.set("n", "<M-o>", "<C-i>", { noremap = true, silent = true, desc = "Jump Forward" })
+
 -- New tab
 keymap.set("n", "te", ":tabedit", opts)
 keymap.set("n", "<tab>", ":tabnext<Return>", opts)
