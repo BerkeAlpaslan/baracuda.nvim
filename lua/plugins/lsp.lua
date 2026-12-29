@@ -21,7 +21,9 @@ return {
       servers = {
         -- PowerShell (.ps1); bundle_path is auto-set by mason-lspconfig
         -- once powershell-editor-services is installed above
-        powershell_es = {},
+        -- The Store version of pwsh is an app alias that Neovim can't detect
+        -- as an executable, so run the server with Windows PowerShell instead
+        powershell_es = { shell = "powershell" },
       },
     },
   },
